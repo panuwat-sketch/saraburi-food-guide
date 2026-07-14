@@ -1,0 +1,4 @@
+export const LOGIN_CONFIG = {
+  MAX_ATTEMPTS: 5,
+  LOCK_TIME: 60000
+};

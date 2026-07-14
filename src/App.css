@@ -1,0 +1,784 @@
+/* =====================================================
+   Google Font
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+
+/* =====================================================
+   Root Variables
+===================================================== */
+
+:root {
+
+    /* Colors */
+    --primary: #2E7D32;
+    --green: #4CAF50;
+    --gold: #F9A825;
+
+    --cream: #FFFDF5;
+    --text: #263326;
+    --gray: #667066;
+    --white: #ffffff;
+
+
+    /* Style */
+    --radius-lg: 25px;
+    --radius-md: 15px;
+
+    --shadow-sm:
+    0 10px 30px rgba(0,0,0,.08);
+
+    --shadow-lg:
+    0 20px 50px rgba(0,0,0,.15);
+
+    --gradient:
+    linear-gradient(
+        135deg,
+        var(--green),
+        var(--gold)
+    );
+
+    --transition:
+    .35s ease;
+
+}
+
+
+
+/* =====================================================
+   Reset
+===================================================== */
+
+* {
+
+    margin:0;
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:"Poppins",sans-serif;
+
+}
+
+
+html {
+
+    scroll-behavior:smooth;
+
+}
+
+
+body {
+
+    background:var(--cream);
+    color:var(--text);
+
+    overflow-x:hidden;
+
+}
+
+
+
+/* =====================================================
+   Animated Background
+===================================================== */
+
+
+body::before {
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-1;
+
+
+    background:
+
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(249,168,37,.25),
+        transparent 35%
+    ),
+
+    radial-gradient(
+        circle at 80% 30%,
+        rgba(76,175,80,.2),
+        transparent 35%
+    );
+
+
+    animation:bgMove 15s infinite alternate;
+
+}
+
+
+
+@keyframes bgMove {
+
+    from {
+
+        transform:translate(0);
+
+    }
+
+
+    to {
+
+        transform:translate(40px,-30px);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   Global Button
+===================================================== */
+
+
+button {
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px 30px;
+
+    border-radius:50px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:var(--gradient);
+
+    box-shadow:
+    0 10px 25px rgba(76,175,80,.25);
+
+    transition:var(--transition);
+
+}
+
+
+
+button:hover {
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 20px 40px rgba(76,175,80,.35);
+
+}
+
+
+button:disabled {
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}
+
+
+
+/* =====================================================
+   Login Page
+===================================================== */
+
+
+.login-page {
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+
+.login-box {
+
+    width:370px;
+
+    padding:40px;
+
+    text-align:center;
+
+
+    background:
+    rgba(255,255,255,.85);
+
+
+    backdrop-filter:blur(20px);
+
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow-lg);
+
+    animation:fadeUp .8s ease;
+
+}
+
+
+
+.login-logo {
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.login-box h1 {
+
+    color:var(--primary);
+
+    font-size:26px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.login-box p {
+
+    color:var(--gray);
+
+    margin-bottom:25px;
+
+}
+
+
+
+.login-box input {
+
+    width:100%;
+
+    padding:14px 18px;
+
+    margin-bottom:15px;
+
+
+    border-radius:var(--radius-md);
+
+    border:1px solid #ddd;
+
+    outline:none;
+
+
+    transition:.3s;
+
+}
+
+
+
+.login-box input:focus {
+
+    border-color:var(--green);
+
+    box-shadow:
+    0 0 10px rgba(76,175,80,.25);
+
+}
+
+
+
+/* =====================================================
+   Navigation
+===================================================== */
+
+
+nav {
+
+    position:sticky;
+
+    top:0;
+
+    z-index:99;
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    padding:18px 5%;
+
+
+    background:
+    rgba(255,255,255,.75);
+
+
+    backdrop-filter:blur(15px);
+
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.05);
+
+}
+
+
+
+.logo {
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--primary);
+
+}
+
+
+
+nav ul {
+
+    display:flex;
+
+    gap:30px;
+
+    list-style:none;
+
+}
+
+
+
+nav a {
+
+    text-decoration:none;
+
+    color:var(--text);
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+nav a:hover {
+
+    color:var(--gold);
+
+}
+
+
+
+/* =====================================================
+   Hero
+===================================================== */
+
+
+.hero {
+
+    min-height:90vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    text-align:center;
+
+    padding:40px 20px;
+
+}
+
+
+
+.banner {
+
+    width:100%;
+
+    max-width:850px;
+
+
+    border-radius:var(--radius-lg);
+
+
+    margin-bottom:30px;
+
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+
+
+.hero h1 {
+
+    font-size:clamp(3rem,7vw,5rem);
+
+    font-weight:800;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        var(--primary),
+        var(--green),
+        var(--gold)
+    );
+
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+
+.hero p {
+
+    max-width:700px;
+
+    margin:25px auto;
+
+    line-height:1.8;
+
+    color:var(--gray);
+
+}
+
+
+
+/* =====================================================
+   Sections
+===================================================== */
+
+
+.container {
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+
+
+.section-title {
+
+    text-align:center;
+
+    font-size:40px;
+
+    margin:80px 0 50px;
+
+    color:var(--primary);
+
+}
+
+
+
+.section-title span {
+
+    color:var(--gold);
+
+}
+
+
+
+/* =====================================================
+   Cards
+===================================================== */
+
+
+.grid {
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+
+    gap:30px;
+
+}
+
+
+
+.card {
+
+    background:white;
+
+    overflow:hidden;
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+}
+
+
+
+.card:hover {
+
+    transform:translateY(-12px);
+
+    box-shadow:
+    0 20px 45px rgba(46,125,50,.2);
+
+}
+
+
+
+.card img {
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+
+
+.card:hover img {
+
+    transform:scale(1.08);
+
+}
+
+
+
+.card-content {
+
+    padding:25px;
+
+}
+
+
+
+.card h2 {
+
+    color:var(--primary);
+
+    margin-bottom:12px;
+
+}
+
+
+
+.card p {
+
+    color:var(--gray);
+
+    line-height:1.7;
+
+}
+
+
+
+/* =====================================================
+   Contact
+===================================================== */
+
+
+.contact-card {
+
+    width:350px;
+
+    max-width:90%;
+
+    margin:50px auto;
+
+
+    background:white;
+
+    padding:35px;
+
+    text-align:center;
+
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+
+
+.contact-card img {
+
+    width:140px;
+
+    height:140px;
+
+    object-fit:cover;
+
+
+    border-radius:50%;
+
+    border:5px solid var(--green);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.contact-card h2 {
+
+    color:var(--primary);
+
+}
+
+
+
+/* =====================================================
+   Footer
+===================================================== */
+
+
+footer {
+
+    margin-top:70px;
+
+    padding:40px;
+
+    text-align:center;
+
+    background:#F5F5ED;
+
+}
+
+
+
+footer p {
+
+    color:var(--gray);
+
+}
+
+
+
+/* =====================================================
+   Animation
+===================================================== */
+
+
+.fade {
+
+    animation:fadeUp .8s ease;
+
+}
+
+
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   Responsive
+===================================================== */
+
+
+@media(max-width:768px){
+
+
+    nav {
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+
+
+    nav ul {
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:15px;
+
+    }
+
+
+
+    .hero h1 {
+
+        font-size:3rem;
+
+    }
+
+
+
+    .section-title {
+
+        font-size:32px;
+
+    }
+
+
+
+    .grid {
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    button {
+
+        width:100%;
+
+    }
+
+}
